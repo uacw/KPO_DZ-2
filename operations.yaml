@@ -1,0 +1,41 @@
+---
+- id: 1
+  type: "INCOME"
+  bankAccountId: 1
+  categoryId: 1
+  amount: 2000
+  date:
+  - 2000
+  - 1
+  - 1
+  description: ""
+- id: 2
+  type: "INCOME"
+  bankAccountId: 1
+  categoryId: 1
+  amount: 300
+  date:
+  - 2000
+  - 1
+  - 5
+  description: ""
+- id: 3
+  type: "EXPENSE"
+  bankAccountId: 1
+  categoryId: 2
+  amount: 1500
+  date:
+  - 2000
+  - 1
+  - 2
+  description: "test"
+- id: 4
+  type: "EXPENSE"
+  bankAccountId: 1
+  categoryId: 2
+  amount: 700
+  date:
+  - 2000
+  - 1
+  - 6
+  description: "test3"

@@ -1,0 +1,9 @@
+[ {
+  "id" : 1,
+  "type" : "INCOME",
+  "name" : "cat1"
+}, {
+  "id" : 2,
+  "type" : "EXPENSE",
+  "name" : "cat2"
+} ]

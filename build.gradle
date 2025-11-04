@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.matusevich'
+version = '1.0-SNAPSHOT'
+
+application {
+    mainClass = 'com.matusevich.kpo.dz2.Main'
+}
+
+run {
+    standardInput = System.in
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    // DI-контейнер Google Guice
+    implementation 'com.google.inject:guice:7.0.0'
+
+    // Библиотеки для импорта/экспорта
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1' // JSON
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.16.1' // CSV
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.16.1' // YAML
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.16.1' // Для Java 8+ Time
+
+    // Тестирование (остается из ДЗ-1)
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.mockito:mockito-core:5.8.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.8.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
