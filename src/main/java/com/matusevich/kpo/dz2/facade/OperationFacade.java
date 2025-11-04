@@ -87,7 +87,12 @@ public class OperationFacade {
             // мы должны откатить изменение баланса.
             System.out.println("Ошибка создания операции: " + e.getMessage());
             // Откат: прибавляем списанную сумму или вычитаем добавленную
-            accountFacade.updateBalance(bankAccountId, amountForBalanceUpdate.negate());
+            // ВАЖНО: Для отката мы напрямую меняем баланс, минуя валидацию
+            bankAccountRepository.findById(bankAccountId).ifPresent(account -> {
+                BigDecimal rollbackAmount = amountForBalanceUpdate.negate();
+                account.setBalance(account.getBalance().add(rollbackAmount));
+                bankAccountRepository.save(account);
+            });
             return false;
         }
     }
